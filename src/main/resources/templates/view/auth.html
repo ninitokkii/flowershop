@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tài khoản</title><link rel="stylesheet" th:href="@{/css/index.css}"></head>
+<body>
+<header th:replace="~{view/fragments :: header}"></header>
+<main>
+<h1>Tài khoản</h1>
+<th:block th:each="u : ${ {'Login', 'Register'} }">
+  <form th:action="@{'/' + ${u}}" method="post">
+    <input name="username" placeholder="Tên đăng nhập" required>
+    <input name="password" type="password" placeholder="Mật khẩu" required>
+    <button th:text="${u == 'Login' ? 'Đăng nhập' : 'Đăng ký'}"></button>
+  </form>
+</th:block>
+</main>
+</body>
+</html>

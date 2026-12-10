@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Đơn hàng của tôi</title><link rel="stylesheet" th:href="@{/css/index.css}"></head>
+<body>
+<header th:replace="~{view/fragments :: header}"></header>
+<main>
+<h1>Đơn hàng của tôi</h1>
+<div class="row" th:each="o : ${orders}">
+  <b th:text="'DH' + ${o.id} + ' (' + ${o.status} + ')'"></b>
+  <a th:each="d : ${o.items}" th:href="@{/ProductDetail(id=${d.productId})}" th:text="${d.productName + ' x' + d.quantity}"></a>
+  <strong th:text="${#numbers.formatDecimal(o.total, 0, 'POINT', 0, 'COMMA')} + ' đ'"></strong>
+  <form th:if="${o.status == 'PENDING'}" th:action="@{/CancelOrder}" method="post">
+    <input type="hidden" name="id" th:value="${o.id}"><button>Hủy đơn</button>
+  </form>
+</div>
+</main>
+</body>
+</html>

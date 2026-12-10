@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${product.productName}"></title><link rel="stylesheet" th:href="@{/css/index.css}">
+</head>
+<body>
+<header th:replace="~{view/fragments :: header}"></header>
+<main>
+  <div class="photo large">🌸</div>
+  <h1 th:text="${product.productName}"></h1>
+  <p th:text="${product.description}"></p>
+  <p><strong th:text="${#numbers.formatDecimal(product.finalPrice, 0, 'POINT', 0, 'COMMA')} + ' đ'"></strong></p>
+  <p th:text="'Còn lại: ' + ${product.stock}"></p>
+  <form th:action="@{/AddToCart}" method="post"><input type="hidden" name="id" th:value="${product.productId}"><input type="number" name="qty" value="1" min="1" aria-label="Số lượng"><button>Thêm vào giỏ</button></form>
+  <h2>Đánh giá</h2>
+  <p th:each="r : ${reviews}" th:text="${r.author + ' (' + r.rating + '/5): ' + r.comment}"></p>
+  <form th:if="${session.uid != null}" th:action="@{/SubmitReview}" method="post"><input type="hidden" name="productId" th:value="${product.productId}"><input type="number" name="rating" min="1" max="5" value="5" aria-label="Số sao"><input name="comment" maxlength="500" placeholder="Nhận xét"><button>Gửi đánh giá</button></form>
+</main>
+</body>
+</html>

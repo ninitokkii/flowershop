@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<header th:fragment="header">
+  <a class="brand" th:href="@{/}">Tiệm hoa</a>
+  <nav>
+    <a th:each="c : ${categories}" th:href="@{/Category(id=${c.categoryId})}" th:text="${c.categoryName}"></a>
+    <a th:href="@{/cart}">Giỏ hàng</a>
+    <th:block th:if="${session.uid != null}"><a th:href="@{/orders}">Đơn hàng</a><a th:href="@{/profilm}">Hồ sơ</a><a th:href="@{/chat}">Chat</a><a th:href="@{/Logout}">Đăng xuất</a></th:block>
+    <a th:if="${session.uid == null}" th:href="@{/Login}">Đăng nhập</a>
+    <a th:if="${session.admin == true}" th:href="@{/Admin}">Quản trị</a>
+  </nav>
+  <form th:action="@{/Search}" method="get">
+    <input name="keyword" th:value="${keyword}" placeholder="Tên hoa" aria-label="Tên hoa">
+    <button>Tìm</button>
+  </form>
+  <p class="msg" th:if="${msg}" th:text="${msg}"></p>
+</header>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Giỏ hàng</title><link rel="stylesheet" th:href="@{/css/index.css}"></head>
+<body>
+<header th:replace="~{view/fragments :: header}"></header>
+<main>
+<h1>Giỏ hàng</h1>
+<form class="row" th:each="l : ${lines}" th:action="@{/UpdateCart}" method="post">
+  <span th:text="${l.product().productName + ' - ' + #numbers.formatDecimal(l.product().finalPrice, 0, 'POINT', 0, 'COMMA') + ' đ'}"></span>
+  <input type="hidden" name="id" th:value="${l.product().productId}">
+  <input type="number" name="qty" min="0" th:value="${l.qty()}" aria-label="Số lượng">
+  <button>Cập nhật (0 để xóa)</button>
+</form>
+<p th:text="'Tổng: ' + ${#numbers.formatDecimal(total, 0, 'POINT', 0, 'COMMA')} + ' đ'"></p>
+<form th:if="${!lines.isEmpty()}" th:action="@{/PlaceOrder}" method="post">
+  <input name="address" placeholder="Địa chỉ nhận" required>
+  <input name="phone" placeholder="Điện thoại" required>
+  <select name="payment"><option value="COD">Trả khi nhận</option><option value="BANK">Chuyển khoản</option></select>
+  <input name="code" placeholder="Mã giảm giá">
+  <button>Đặt hàng</button>
+</form>
+</main>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tiệm hoa</title><link rel="stylesheet" th:href="@{/css/index.css}">
+</head>
+<body>
+<header th:replace="~{view/fragments :: header}"></header>
+<main>
+  <h1>Hoa tươi hôm nay</h1>
+  <p th:if="${#lists.isEmpty(products)}">Không có hoa phù hợp. Hãy thử từ khóa khác.</p>
+  <div class="grid">
+    <a class="item" th:each="p : ${products}" th:href="@{/ProductDetail(id=${p.productId})}">
+      <div class="photo">🌸</div>
+      <h2 th:text="${p.productName}"></h2>
+      <strong th:text="${#numbers.formatDecimal(p.finalPrice, 0, 'POINT', 0, 'COMMA')} + ' đ'"></strong>
+    </a>
+  </div>
+</main>
+</body>
+</html>

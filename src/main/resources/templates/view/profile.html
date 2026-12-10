@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Hồ sơ</title><link rel="stylesheet" th:href="@{/css/index.css}"></head>
+<body>
+<header th:replace="~{view/fragments :: header}"></header>
+<main>
+<h1>Hồ sơ</h1>
+<form th:action="@{/UpdateProfile}" method="post">
+  <input name="fullName" th:value="${account.fullName}" placeholder="Họ tên">
+  <input name="phone" th:value="${account.phone}" placeholder="Điện thoại">
+  <input name="address" th:value="${account.address}" placeholder="Địa chỉ">
+  <button>Lưu hồ sơ</button>
+</form>
+<form th:action="@{/ChangePassword}" method="post">
+  <input name="oldPassword" type="password" placeholder="Mật khẩu cũ" required>
+  <input name="newPassword" type="password" placeholder="Mật khẩu mới" required>
+  <button>Đổi mật khẩu</button>
+</form>
+</main>
+</body>
+</html>

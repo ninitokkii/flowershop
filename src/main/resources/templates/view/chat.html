@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Chat với shop</title><link rel="stylesheet" th:href="@{/css/index.css}"></head>
+<body>
+<header th:replace="~{view/fragments :: header}"></header>
+<main>
+<h1>Chat với shop</h1>
+<div id="log"></div>
+<input id="customer" type="number" placeholder="Mã khách" th:if="${session.admin == true}">
+<input id="text" placeholder="Tin nhắn" maxlength="500"> <button id="send">Gửi</button>
+<script>
+  const log = document.getElementById('log'), text = document.getElementById('text'), customer = document.getElementById('customer');
+  const add = line => log.appendChild(document.createElement('p')).textContent = line;
+  const history = id => fetch('/ChatAPI' + (id ? '?customerId=' + id : '')).then(r => r.json())
+    .then(list => { log.textContent = ''; list.forEach(m => add((m.fromAdmin ? 'Shop: ' : 'Khách: ') + m.content)); });
+  if (customer) customer.onchange = () => history(customer.value); else history();
+  const ws = new WebSocket((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/ws/chat');
+  ws.onmessage = e => add(e.data);
+  document.getElementById('send').onclick = () => {
+    ws.send(customer ? customer.value + '|' + text.value : text.value);
+    text.value = '';
+  };
+</script>
+</main>
+</body>
+</html>

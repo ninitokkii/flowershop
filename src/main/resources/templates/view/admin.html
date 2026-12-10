@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Quản trị</title><link rel="stylesheet" th:href="@{/css/index.css}"></head>
+<body>
+<header th:replace="~{view/fragments :: header}"></header>
+<main>
+<h1>Quản trị</h1>
+<h2>Thêm / sửa sản phẩm</h2>
+<form th:action="@{/Admin/SaveProduct}" method="post">
+  <input type="hidden" name="id" th:value="${p.productId}">
+  <input name="name" th:value="${p.productName}" placeholder="Tên" required>
+  <input name="description" th:value="${p.description}" placeholder="Mô tả">
+  <input name="price" type="number" min="0" th:value="${p.price}" placeholder="Giá" required>
+  <input name="stock" type="number" min="0" th:value="${p.stock}" placeholder="Tồn kho" required>
+  <input name="discount" type="number" min="0" max="100" th:value="${p.discount ?: 0}" aria-label="Giảm %">
+  <select name="categoryId"><option th:each="c : ${categories}" th:value="${c.categoryId}" th:text="${c.categoryName}" th:selected="${p.category != null and p.category.categoryId == c.categoryId}"></option></select>
+  <button>Lưu</button>
+</form>
+<div class="row" th:each="x : ${products}">
+  <span th:text="${x.productName + ' | kho ' + x.stock + ' | đã bán ' + x.sold}"></span>
+  <a th:href="@{/Admin(edit=${x.productId})}">Sửa</a>
+  <form th:action="@{/Admin/DeleteProduct}" method="post"><input type="hidden" name="id" th:value="${x.productId}"><button>Xóa</button></form>
+</div>
+<h2>Danh mục</h2>
+<form th:action="@{/Admin/Category}" method="post"><input name="name" placeholder="Tên danh mục" required><button>Thêm</button></form>
+<h2>Đơn hàng</h2>
+<form class="row" th:each="o : ${orders}" th:action="@{/Admin/Order}" method="post">
+  <span th:text="${'DH' + o.id + ' | khách ' + o.accountId + ' | ' + o.status + ' | ' + o.payment + ' | ' + o.phone + ' | ' + o.address}"></span>
+  <input type="hidden" name="id" th:value="${o.id}">
+  <button name="action" value="next">Bước tiếp</button><button name="action" value="cancel">Hủy</button>
+</form>
+<h2>Khách hàng</h2>
+<p th:each="a : ${accounts}" th:text="${a.id + ' | ' + a.username + ' | ' + (a.phone ?: '')}"></p>
+<h2>Mã giảm giá</h2>
+<form th:action="@{/Admin/Coupon}" method="post"><input name="code" placeholder="Mã" required><input name="percent" type="number" min="1" max="100" placeholder="%" required><input name="quantity" type="number" min="0" placeholder="Lượt" required><button>Lưu mã</button></form>
+<p th:each="c : ${coupons}" th:text="${c.code + ' | ' + c.percent + '% | còn ' + c.quantity}"></p>
+</main>
+</body>
+</html>
